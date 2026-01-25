@@ -1,4 +1,4 @@
-package com.minijester.smartcontact.ui.theme
+package com.minijester.smartcontact.presenter.theme
 
 import androidx.compose.ui.graphics.Color
 
