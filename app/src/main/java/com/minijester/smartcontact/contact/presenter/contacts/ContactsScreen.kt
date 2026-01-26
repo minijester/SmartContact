@@ -46,10 +46,7 @@ fun ContactsScreenRoot(
         state = state,
         onAction = { action ->
             when (action) {
-                is ContactsAction.OnContactClick -> ContactsAction.OnContactClick(
-                    action.contact
-                )
-
+                is ContactsAction.OnContactClick -> onContactClick(action.contact)
                 else -> Unit
             }
             contactsViewmodel.onAction(action)
@@ -270,7 +267,7 @@ fun ContactScreenPreview() {
                     photoUri = null
                 )
             ),
-            favoriteContacts = listOf(
+            favoriteContacts = mutableListOf(
                 Contact(
                     id = "4",
                     name = "Fav1",

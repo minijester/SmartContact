@@ -9,6 +9,6 @@ data class Contact(
     val id: String,
     val name: String,
     val phoneNumber: String,
-    val isFavorite: Boolean,
+    var isFavorite: Boolean,
     val photoUri: String?,
 ) : Parcelable

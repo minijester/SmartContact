@@ -3,6 +3,7 @@ package com.minijester.smartcontact.contact.presenter.contactDetail
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.minijester.smartcontact.contact.domain.model.Contact
 import com.minijester.smartcontact.contact.domain.usecase.UpdateFavoriteContactStatusUseCase
 import com.minijester.smartcontact.contact.presenter.contacts.ContactsAction
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -34,12 +35,19 @@ class ContactDetailViewModel @Inject constructor(
     fun onAction(action: ContactDetailAction) {
         when (action) {
             is ContactDetailAction.OnButtonDialClick -> {}
-
+            is ContactDetailAction.OnBackClick -> {}
             is ContactDetailAction.OnToggleFavoriteBook -> {
-                viewModelScope.launch {
-                    updateFavoriteContactStatusUseCase(action.contact, action.isFavorite)
-                }
+                updateFavoriteContactStatus(action.contact, action.isFavorite)
             }
+        }
+    }
+
+    fun updateFavoriteContactStatus(
+        contact: Contact,
+        isFavorite: Boolean,
+    ) {
+        viewModelScope.launch {
+            updateFavoriteContactStatusUseCase(contact, isFavorite)
         }
     }
 }

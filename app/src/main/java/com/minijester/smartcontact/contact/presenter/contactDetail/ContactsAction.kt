@@ -6,6 +6,6 @@ import com.minijester.smartcontact.contact.presenter.contacts.ContactsAction
 sealed interface ContactDetailAction {
     data class OnToggleFavoriteBook(val contact: Contact, val isFavorite: Boolean) :
         ContactDetailAction
-
     data class OnButtonDialClick(val phoneNumber: String) : ContactDetailAction
+    data object OnBackClick : ContactDetailAction
 }

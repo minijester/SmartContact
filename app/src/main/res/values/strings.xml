@@ -7,4 +7,5 @@
     <string name="no_search_results">Oops, there aren\'t any contact from your search.</string>
     <string name="no_contacts">Oops, there aren\'t any contact.</string>
     <string name="no_favorite_contacts">No favorite contact yet.</string>
+    <string name="button_dial">Dial %1$s</string>
 </resources>
