@@ -15,6 +15,4 @@ interface ContactDao {
     suspend fun upsertContacts(contacts: List<ContactEntity>)
     @Query("UPDATE contacts SET isFavorite = :isFavorite WHERE id = :contactId")
     suspend fun updateFavoriteContactStatus(contactId: String, isFavorite: Boolean)
-    @Query("UPDATE contacts SET isFavorite = 0")
-    suspend fun clearFavoriteContact()
 }

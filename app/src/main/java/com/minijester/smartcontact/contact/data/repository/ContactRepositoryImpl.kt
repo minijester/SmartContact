@@ -52,8 +52,4 @@ class ContactRepositoryImpl @Inject constructor(
         withContext(Dispatchers.IO) {
             contactDao.updateFavoriteContactStatus(contactId = contact.id, isFavorite = isFavorite)
         }
-
-    override suspend fun clearFavoriteContact() = withContext(Dispatchers.IO) {
-        contactDao.clearFavoriteContact()
-    }
 }

@@ -8,4 +8,5 @@ sealed interface ContactDetailAction {
         ContactDetailAction
     data class OnButtonDialClick(val phoneNumber: String) : ContactDetailAction
     data object OnBackClick : ContactDetailAction
+    data class OnShareIconClick(val contact: Contact) : ContactDetailAction
 }

@@ -34,11 +34,11 @@ class ContactDetailViewModel @Inject constructor(
 
     fun onAction(action: ContactDetailAction) {
         when (action) {
-            is ContactDetailAction.OnButtonDialClick -> {}
-            is ContactDetailAction.OnBackClick -> {}
             is ContactDetailAction.OnToggleFavoriteBook -> {
                 updateFavoriteContactStatus(action.contact, action.isFavorite)
             }
+
+            else -> {}
         }
     }
 

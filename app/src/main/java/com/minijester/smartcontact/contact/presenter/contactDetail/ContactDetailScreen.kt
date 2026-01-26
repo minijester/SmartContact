@@ -58,6 +58,20 @@ fun ContactDetailScreenRoot(
                     context.startActivity(intent)
                 }
 
+                is ContactDetailAction.OnShareIconClick -> {
+                    val shareIntent = Intent().apply {
+                        this.action = Intent.ACTION_SEND
+                        type = "text/plain"
+                        putExtra(Intent.EXTRA_SUBJECT, "Contact: ${action.contact.name}")
+                        putExtra(
+                            Intent.EXTRA_TEXT,
+                            "Name: ${action.contact.name}\nPhone: ${action.contact.phoneNumber}"
+                        )
+                    }
+
+                    context.startActivity(Intent.createChooser(shareIntent, "Share via"))
+                }
+
                 else -> Unit
             }
             contactDetailViewModel.onAction(action)
@@ -71,28 +85,40 @@ fun ContactDetailScreen(
     state: ContactDetailState,
     onAction: (ContactDetailAction) -> Unit,
 ) {
-    Scaffold(
-        topBar = {
-            TopAppBar(
-                title = {
-                    Text(state.contact?.name ?: "")
-                },
-                navigationIcon = {
-                    IconButton(
-                        onClick = {
-                            onAction(ContactDetailAction.OnBackClick)
+    state.contact?.let { contact ->
+        Scaffold(
+            topBar = {
+                TopAppBar(
+                    title = {
+                        Text(contact.name)
+                    },
+                    navigationIcon = {
+                        IconButton(
+                            onClick = {
+                                onAction(ContactDetailAction.OnBackClick)
+                            }
+                        ) {
+                            Icon(
+                                painter = painterResource(R.drawable.ic_close),
+                                contentDescription = "Close"
+                            )
                         }
-                    ) {
-                        Icon(
-                            painter = painterResource(R.drawable.ic_close),
-                            contentDescription = null
-                        )
+                    },
+                    actions = {
+                        IconButton(
+                            onClick = {
+                                onAction(ContactDetailAction.OnShareIconClick(contact = contact))
+                            }
+                        ) {
+                            Icon(
+                                painter = painterResource(R.drawable.ic_share),
+                                contentDescription = "Share"
+                            )
+                        }
                     }
-                }
-            )
-        },
-        bottomBar = {
-            state.contact?.let { contact ->
+                )
+            },
+            bottomBar = {
                 Button(
                     onClick = {
                         onAction(ContactDetailAction.OnButtonDialClick(contact.phoneNumber))
@@ -112,12 +138,10 @@ fun ContactDetailScreen(
                     )
                 }
             }
-        }
-    ) { paddingValues ->
-        Column(
-            modifier = Modifier.padding(paddingValues)
-        ) {
-            state.contact?.let { contact ->
+        ) { paddingValues ->
+            Column(
+                modifier = Modifier.padding(paddingValues)
+            ) {
                 Row(
                     modifier = Modifier
                         .padding(16.dp)
