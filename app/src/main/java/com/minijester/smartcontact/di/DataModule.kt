@@ -3,11 +3,11 @@ package com.minijester.smartcontact.di
 import android.content.ContentResolver
 import android.content.Context
 import androidx.room.Room
-import com.minijester.smartcontact.data.datasource.local.ContactDao
-import com.minijester.smartcontact.data.datasource.local.ContactDataBase
-import com.minijester.smartcontact.data.repository.ContactRepositoryImpl
-import com.minijester.smartcontact.data.security.CryptoManager
-import com.minijester.smartcontact.domain.repository.ContactRepository
+import com.minijester.smartcontact.contact.data.datasource.local.ContactDao
+import com.minijester.smartcontact.contact.data.datasource.local.ContactDataBase
+import com.minijester.smartcontact.contact.data.repository.ContactRepositoryImpl
+import com.minijester.smartcontact.contact.data.security.CryptoManager
+import com.minijester.smartcontact.contact.domain.repository.ContactRepository
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
