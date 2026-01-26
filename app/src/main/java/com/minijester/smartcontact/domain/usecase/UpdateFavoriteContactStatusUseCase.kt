@@ -4,10 +4,10 @@ import com.minijester.smartcontact.domain.model.Contact
 import com.minijester.smartcontact.domain.repository.ContactRepository
 import javax.inject.Inject
 
-class GetFavoriteContactUseCase @Inject constructor(
+class UpdateFavoriteContactStatusUseCase @Inject constructor(
     private val repository: ContactRepository
 ) {
-    suspend operator fun invoke(): List<Contact> {
-        return repository.getFavoriteContact()
+    suspend operator fun invoke(contact: Contact, isFavorite: Boolean) {
+        return repository.updateFavoriteContactStatus(contact, isFavorite)
     }
 }
