@@ -40,6 +40,10 @@ android {
     }
 }
 
+ksp {
+    arg("room.schemaLocation", "$projectDir/schemas")
+}
+
 dependencies {
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.lifecycle.runtime.ktx)
@@ -53,11 +57,12 @@ dependencies {
     implementation(libs.androidx.hilt.compiler)
     implementation(libs.androidx.hilt.navigation.compose)
     implementation(libs.androidx.navigation.compose)
-    implementation(libs.androidx.room.compiler)
     implementation(libs.androidx.room.ktx)
     implementation(libs.androidx.security)
     implementation(libs.google.dagger.hilt.android)
+    implementation(libs.androidx.hilt.lifecycle.viewmodel.compose)
 
+    ksp(libs.androidx.room.compiler)
     ksp(libs.google.dagger.hilt.android.compiler)
 
     testImplementation(libs.junit)
