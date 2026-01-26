@@ -2,11 +2,11 @@
   "formatVersion": 1,
   "database": {
     "version": 1,
-    "identityHash": "7e87256558ae56ba7bf079e25c3d603c",
+    "identityHash": "721a4b8ea0ec3b589a9b151e9466efc6",
     "entities": [
       {
         "tableName": "contacts",
-        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` TEXT NOT NULL, `displayName` TEXT NOT NULL, `encryptedPhone` TEXT NOT NULL, `initializeVector` TEXT NOT NULL, `isFavorite` INTEGER NOT NULL, `lastUpdated` INTEGER NOT NULL, PRIMARY KEY(`id`))",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` TEXT NOT NULL, `displayName` TEXT NOT NULL, `encryptedPhone` TEXT NOT NULL, `initializeVector` TEXT NOT NULL, `isFavorite` INTEGER NOT NULL, `lastUpdated` INTEGER NOT NULL, `photoUri` TEXT, PRIMARY KEY(`id`))",
         "fields": [
           {
             "fieldPath": "id",
@@ -43,6 +43,11 @@
             "columnName": "lastUpdated",
             "affinity": "INTEGER",
             "notNull": true
+          },
+          {
+            "fieldPath": "photoUri",
+            "columnName": "photoUri",
+            "affinity": "TEXT"
           }
         ],
         "primaryKey": {
@@ -55,7 +60,7 @@
     ],
     "setupQueries": [
       "CREATE TABLE IF NOT EXISTS room_master_table (id INTEGER PRIMARY KEY,identity_hash TEXT)",
-      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, '7e87256558ae56ba7bf079e25c3d603c')"
+      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, '721a4b8ea0ec3b589a9b151e9466efc6')"
     ]
   }
 }

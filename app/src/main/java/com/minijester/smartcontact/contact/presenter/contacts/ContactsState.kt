@@ -6,6 +6,6 @@ data class ContactsState(
     val searchQuery: String = "",
     val contacts: List<Contact> = emptyList(),
     val favoriteContacts: List<Contact> = emptyList(),
-    val selectedTabIndexed: Int = 0,
+    val selectedTabIndex: Int = 0,
     val errorMessage: String? = null,
 )

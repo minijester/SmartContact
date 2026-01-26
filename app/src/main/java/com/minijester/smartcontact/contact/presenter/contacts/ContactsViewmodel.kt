@@ -31,11 +31,7 @@ class ContactsViewmodel @Inject constructor(
     val state = _state
         .onStart {
             if (cachedContacts.isEmpty()) {
-                _state.update {
-                    it.copy(
-                        contacts = getContactListUseCase()
-                    )
-                }
+                cachedContacts = getContactListUseCase()
                 observeSearchQuery()
             }
         }
@@ -56,6 +52,14 @@ class ContactsViewmodel @Inject constructor(
             is ContactsAction.OnAddFavoriteBook -> {
                 viewModelScope.launch {
                     updateFavoriteContactStatusUseCase(action.contact, action.isFavorite)
+                }
+            }
+
+            is ContactsAction.OnClickContact -> {}
+
+            is ContactsAction.OnTabSelected -> {
+                _state.update {
+                    it.copy(selectedTabIndex = action.index)
                 }
             }
         }

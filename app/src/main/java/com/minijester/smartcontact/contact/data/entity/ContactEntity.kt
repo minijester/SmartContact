@@ -10,5 +10,6 @@ data class ContactEntity(
     val encryptedPhone: String,
     val initializeVector: String,
     val isFavorite: Boolean = false,
-    val lastUpdated: Long
+    val lastUpdated: Long,
+    val photoUri: String?,
 )

@@ -32,7 +32,8 @@ class ContactRepositoryImpl @Inject constructor(
                         id = it.id,
                         name = it.displayName,
                         phoneNumber = cryptoManager.decrypt(it.encryptedPhone, it.initializeVector),
-                        isFavorite = it.isFavorite
+                        isFavorite = it.isFavorite,
+                        photoUri = it.photoUri
                     )
                 }
             }
@@ -41,7 +42,8 @@ class ContactRepositoryImpl @Inject constructor(
                     id = it.id,
                     name = it.displayName,
                     phoneNumber = cryptoManager.decrypt(it.encryptedPhone, it.initializeVector),
-                    isFavorite = it.isFavorite
+                    isFavorite = it.isFavorite,
+                    photoUri = it.photoUri
                 )
             }
         }

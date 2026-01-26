@@ -17,14 +17,18 @@ class SystemContactDataSourceImpl @Inject constructor(
         val projection = arrayOf(
             ContactsContract.CommonDataKinds.Phone.CONTACT_ID,
             ContactsContract.CommonDataKinds.Phone.DISPLAY_NAME,
-            ContactsContract.CommonDataKinds.Phone.NUMBER
+            ContactsContract.CommonDataKinds.Phone.NUMBER,
+            ContactsContract.CommonDataKinds.Phone.PHOTO_THUMBNAIL_URI
         )
 
-        contentResolver.query(uri, projection, null, null, null)?.use { cursor ->
+        contentResolver.query(
+            uri, projection, null, null, null
+        )?.use { cursor ->
             while (cursor.moveToNext()) {
                 val id = cursor.getString(0)
-                val name = cursor.getString(1) ?: "Unknown"
+                val name = cursor.getString(1) ?: ""
                 val phone = cursor.getString(2) ?: ""
+                val photoUri = cursor.getString(3)
                 val (encryptedPhone, iv) = cryptoManager.encrypt(phone)
                 contact.add(
                     ContactEntity(
@@ -33,7 +37,8 @@ class SystemContactDataSourceImpl @Inject constructor(
                         encryptedPhone = encryptedPhone,
                         initializeVector = iv,
                         isFavorite = existContact[id]?.isFavorite ?: false,
-                        lastUpdated = now
+                        lastUpdated = now,
+                        photoUri = photoUri
                     )
                 )
             }

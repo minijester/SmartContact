@@ -5,4 +5,5 @@ data class Contact(
     val name: String,
     val phoneNumber: String,
     val isFavorite: Boolean,
+    val photoUri: String?,
 )
