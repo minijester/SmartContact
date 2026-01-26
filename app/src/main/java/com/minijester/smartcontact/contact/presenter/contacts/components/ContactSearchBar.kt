@@ -21,6 +21,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.tooling.preview.Preview
 import com.minijester.smartcontact.R
 import com.minijester.smartcontact.core.theme.DarkBlue
 import com.minijester.smartcontact.core.theme.DesertWhite
@@ -30,7 +31,7 @@ import com.minijester.smartcontact.core.theme.SandYellow
 fun ContactSearchBar(
     searchQuery: String,
     onSearchQueryChange: (String) -> Unit,
-    omImeSearch: () -> Unit,
+    onImeSearch: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     CompositionLocalProvider(
@@ -62,7 +63,7 @@ fun ContactSearchBar(
             singleLine = true,
             keyboardActions = KeyboardActions(
                 onSearch = {
-                    omImeSearch()
+                    onImeSearch()
                 }
             ),
             keyboardOptions = KeyboardOptions(
@@ -94,4 +95,14 @@ fun ContactSearchBar(
                 .minimumInteractiveComponentSize()
         )
     }
+}
+
+@Preview
+@Composable
+fun ContactSearchBarPreview() {
+    ContactSearchBar(
+        searchQuery = "",
+        onSearchQueryChange = {},
+        onImeSearch = {},
+    )
 }

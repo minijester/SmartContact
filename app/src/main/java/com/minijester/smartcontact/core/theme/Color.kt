@@ -2,7 +2,7 @@ package com.minijester.smartcontact.core.theme
 
 import androidx.compose.ui.graphics.Color
 
-val DarkBlue = Color(0xFF0B405E)
+val DarkBlue = Color(0xFF0B409E)
 val DesertWhite = Color(0xFFF7F7F7)
-val SandYellow = Color(0xFFFFBD64)
-val LightBlue = Color(0xFF9AD9FF)
+val SandYellow = Color(0xFFFFBD68)
+val LightBlue = Color(0xFF9AD8FF)

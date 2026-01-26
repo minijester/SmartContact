@@ -49,13 +49,13 @@ class ContactsViewmodel @Inject constructor(
                 }
             }
 
-            is ContactsAction.OnAddFavoriteBook -> {
+            is ContactsAction.OnToggleFavoriteBook -> {
                 viewModelScope.launch {
                     updateFavoriteContactStatusUseCase(action.contact, action.isFavorite)
                 }
             }
 
-            is ContactsAction.OnClickContact -> {}
+            is ContactsAction.OnContactClick -> {}
 
             is ContactsAction.OnTabSelected -> {
                 _state.update {
@@ -88,7 +88,7 @@ class ContactsViewmodel @Inject constructor(
                         _state.update {
                             it.copy(
                                 errorMessage =
-                                    if (searchContacts.isEmpty()) "No contact found"
+                                    if (searchContacts.isEmpty()) "e"
                                     else null,
                                 contacts = cachedContacts
                             )

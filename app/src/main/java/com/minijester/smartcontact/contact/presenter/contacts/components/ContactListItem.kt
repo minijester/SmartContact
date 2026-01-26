@@ -5,7 +5,6 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -80,12 +79,13 @@ fun ContactListItem(
                     overflow = TextOverflow.Ellipsis
                 )
             }
-            Spacer(modifier = Modifier.weight(1f))
             IconButton(
                 onClick = onStarClick
             ) {
                 Icon(
-                    painter = painterResource(R.drawable.ic_star),
+                    painter =
+                        if (contact.isFavorite) painterResource(R.drawable.ic_star_half)
+                        else painterResource(R.drawable.ic_star),
                     contentDescription = stringResource(R.string.close_hint),
                     tint = MaterialTheme.colorScheme.onSurface
                 )
@@ -102,7 +102,7 @@ fun ContactListItemPreview() {
             id = "1",
             name = "Name",
             phoneNumber = "0321234231",
-            isFavorite = false,
+            isFavorite = true,
             photoUri = null
         ),
         onItemClick = {},
