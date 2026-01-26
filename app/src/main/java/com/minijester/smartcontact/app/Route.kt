@@ -7,5 +7,5 @@ sealed interface Route {
     data object Contacts : Route
 
     @Serializable
-    data object FavoriteContacts : Route
+    data object ContactDetail : Route
 }
