@@ -7,7 +7,7 @@ import javax.inject.Inject
 class GetContactDetailUseCase @Inject constructor(
     private val repository: ContactRepository
 ) {
-    suspend operator fun invoke(contactId: String): Contact {
+    suspend operator fun invoke(contactId: String): Contact? {
         return repository.getContactDetail(contactId = contactId)
     }
 }

@@ -21,5 +21,5 @@ interface ContactDao {
     suspend fun updateFavoriteContactStatus(contactId: String, isFavorite: Boolean)
 
     @Query("SELECT * FROM contacts WHERE id = :contactId")
-    suspend fun getContactDetail(contactId: String): ContactEntity
+    suspend fun getContactDetail(contactId: String): ContactEntity?
 }
