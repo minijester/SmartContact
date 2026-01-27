@@ -1,5 +1,6 @@
 package com.minijester.smartcontact.contact.presenter.contacts
 
+import androidx.annotation.VisibleForTesting
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.minijester.smartcontact.contact.domain.model.Contact
@@ -31,9 +32,12 @@ class ContactsViewmodel @Inject constructor(
     val state = _state
         .onStart {
             if (cachedContacts.isEmpty()) {
-                cachedContacts = getContactListUseCase()
-                observeSearchQuery()
+                _state.update {
+                    it.copy(isLoading = true)
+                }
+                getContactList()
             }
+            observeSearchQuery()
         }
         .stateIn(
             viewModelScope,
@@ -52,6 +56,7 @@ class ContactsViewmodel @Inject constructor(
             is ContactsAction.OnToggleFavoriteBook -> {
                 viewModelScope.launch {
                     updateFavoriteContactStatusUseCase(action.contact, action.isFavorite)
+                    getContactList()
                 }
             }
 
@@ -65,6 +70,20 @@ class ContactsViewmodel @Inject constructor(
         }
     }
 
+    private suspend fun getContactList() {
+        cachedContacts = getContactListUseCase()
+        _state.update {
+            it.copy(
+                isLoading = false,
+                contacts = cachedContacts,
+                favoriteContacts = cachedContacts.filter { contact ->
+                    contact.isFavorite
+                }.toMutableList()
+            )
+        }
+    }
+
+    @VisibleForTesting
     private fun observeSearchQuery() {
         state
             .map { it.searchQuery }
@@ -83,14 +102,14 @@ class ContactsViewmodel @Inject constructor(
 
                     else -> {
                         val searchContacts = cachedContacts.filter {
-                            it.name.contains(query)
+                            it.name.contains(query, ignoreCase = true)
                         }
                         _state.update {
                             it.copy(
                                 errorMessage =
                                     if (searchContacts.isEmpty()) "e"
                                     else null,
-                                contacts = cachedContacts
+                                contacts = searchContacts
                             )
                         }
                     }

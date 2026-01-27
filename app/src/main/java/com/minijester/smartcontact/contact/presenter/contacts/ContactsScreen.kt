@@ -98,7 +98,7 @@ fun ContactsScreen(
             modifier = Modifier
                 .weight(1f)
                 .fillMaxWidth()
-                .padding(16.dp),
+                .padding(vertical = 12.dp),
             color = DesertWhite,
             shape = RoundedCornerShape(
                 32.dp
@@ -110,7 +110,7 @@ fun ContactsScreen(
                 SecondaryTabRow(
                     selectedTabIndex = state.selectedTabIndex,
                     modifier = Modifier
-                        .padding(vertical = 16.dp)
+                        .padding(vertical = 12.dp)
                         .fillMaxWidth(),
                     containerColor = DesertWhite,
                     indicator = {
@@ -153,7 +153,6 @@ fun ContactsScreen(
                 }
                 HorizontalPager(
                     modifier = Modifier
-                        .padding(top = 8.dp)
                         .fillMaxWidth()
                         .weight(1f),
                     state = pagerState
@@ -163,31 +162,61 @@ fun ContactsScreen(
                             .fillMaxWidth()
                             .weight(1f)
                     ) {
-                        when (pageIndex) {
-                            0 -> {
-                                when {
-                                    !state.errorMessage.isNullOrBlank() -> {
+                        if (!state.isLoading) {
+                            when (pageIndex) {
+                                0 -> {
+                                    when {
+                                        !state.errorMessage.isNullOrBlank() -> {
+                                            Text(
+                                                text = stringResource(R.string.no_search_results),
+                                                textAlign = TextAlign.Center,
+                                                style = MaterialTheme.typography.headlineSmall,
+                                                color = MaterialTheme.colorScheme.error
+                                            )
+                                        }
+
+                                        state.contacts.isEmpty() -> {
+                                            Text(
+                                                text = stringResource(R.string.no_contacts),
+                                                textAlign = TextAlign.Center,
+                                                style = MaterialTheme.typography.headlineSmall,
+                                                color = MaterialTheme.colorScheme.error
+                                            )
+                                        }
+
+                                        else -> {
+                                            ContactList(
+                                                modifier = Modifier.fillMaxSize(),
+                                                contacts = state.contacts,
+                                                onContactClick = { contact ->
+                                                    onAction(ContactsAction.OnContactClick(contact = contact))
+                                                },
+                                                onToggleFavoriteClick = { contact ->
+                                                    onAction(
+                                                        ContactsAction.OnToggleFavoriteBook(
+                                                            contact = contact,
+                                                            isFavorite = !contact.isFavorite
+                                                        )
+                                                    )
+                                                },
+                                                scrollState = contactsListState,
+                                            )
+                                        }
+                                    }
+                                }
+
+                                1 -> {
+                                    if (state.favoriteContacts.isEmpty()) {
                                         Text(
-                                            text = stringResource(R.string.no_search_results),
+                                            text = stringResource(R.string.no_favorite_contacts),
                                             textAlign = TextAlign.Center,
                                             style = MaterialTheme.typography.headlineSmall,
                                             color = MaterialTheme.colorScheme.error
                                         )
-                                    }
-
-                                    state.contacts.isEmpty() -> {
-                                        Text(
-                                            text = stringResource(R.string.no_contacts),
-                                            textAlign = TextAlign.Center,
-                                            style = MaterialTheme.typography.headlineSmall,
-                                            color = MaterialTheme.colorScheme.error
-                                        )
-                                    }
-
-                                    else -> {
+                                    } else {
                                         ContactList(
                                             modifier = Modifier.fillMaxSize(),
-                                            contacts = state.contacts,
+                                            contacts = state.favoriteContacts,
                                             onContactClick = { contact ->
                                                 onAction(ContactsAction.OnContactClick(contact = contact))
                                             },
@@ -199,37 +228,9 @@ fun ContactsScreen(
                                                     )
                                                 )
                                             },
-                                            scrollState = contactsListState,
+                                            scrollState = favoriteContactsListState,
                                         )
                                     }
-                                }
-                            }
-
-                            1 -> {
-                                if (state.favoriteContacts.isEmpty()) {
-                                    Text(
-                                        text = stringResource(R.string.no_favorite_contacts),
-                                        textAlign = TextAlign.Center,
-                                        style = MaterialTheme.typography.headlineSmall,
-                                        color = MaterialTheme.colorScheme.error
-                                    )
-                                } else {
-                                    ContactList(
-                                        modifier = Modifier.fillMaxSize(),
-                                        contacts = state.favoriteContacts,
-                                        onContactClick = { contact ->
-                                            onAction(ContactsAction.OnContactClick(contact = contact))
-                                        },
-                                        onToggleFavoriteClick = { contact ->
-                                            onAction(
-                                                ContactsAction.OnToggleFavoriteBook(
-                                                    contact = contact,
-                                                    isFavorite = !contact.isFavorite
-                                                )
-                                            )
-                                        },
-                                        scrollState = favoriteContactsListState,
-                                    )
                                 }
                             }
                         }

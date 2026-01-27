@@ -3,9 +3,11 @@ package com.minijester.smartcontact.contact.presenter.contactDetail
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import androidx.navigation.toRoute
+import com.minijester.smartcontact.app.Route
 import com.minijester.smartcontact.contact.domain.model.Contact
+import com.minijester.smartcontact.contact.domain.usecase.GetContactDetailUseCase
 import com.minijester.smartcontact.contact.domain.usecase.UpdateFavoriteContactStatusUseCase
-import com.minijester.smartcontact.contact.presenter.contacts.ContactsAction
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -18,14 +20,14 @@ import javax.inject.Inject
 @HiltViewModel
 class ContactDetailViewModel @Inject constructor(
     savedStateHandle: SavedStateHandle,
+    private val getContactDetailUseCase: GetContactDetailUseCase,
     private val updateFavoriteContactStatusUseCase: UpdateFavoriteContactStatusUseCase
 ) : ViewModel() {
     private val _state = MutableStateFlow(ContactDetailState())
+    private val contactId = savedStateHandle.toRoute<Route.ContactDetail>().contactId
     val state = _state
         .onStart {
-            _state.update {
-                it.copy(contact = savedStateHandle["contact"])
-            }
+            fetchContactDetail()
         }.stateIn(
             viewModelScope,
             SharingStarted.WhileSubscribed(),
@@ -42,12 +44,22 @@ class ContactDetailViewModel @Inject constructor(
         }
     }
 
+    fun fetchContactDetail() {
+        viewModelScope.launch {
+            val contact = getContactDetailUseCase(contactId)
+            _state.update {
+                it.copy(contact = contact)
+            }
+        }
+    }
+
     fun updateFavoriteContactStatus(
         contact: Contact,
         isFavorite: Boolean,
     ) {
         viewModelScope.launch {
             updateFavoriteContactStatusUseCase(contact, isFavorite)
+            fetchContactDetail()
         }
     }
 }

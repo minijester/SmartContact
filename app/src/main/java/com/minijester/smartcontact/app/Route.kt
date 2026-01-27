@@ -7,5 +7,5 @@ sealed interface Route {
     data object Contacts : Route
 
     @Serializable
-    data object ContactDetail : Route
+    data class ContactDetail(val contactId: String) : Route
 }

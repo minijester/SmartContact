@@ -1,6 +1,10 @@
 package com.minijester.smartcontact.contact.presenter.contacts.components
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.asPaddingValues
+import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.items
@@ -23,6 +27,12 @@ fun ContactList(
     LazyColumn(
         modifier = modifier,
         state = scrollState,
+        contentPadding = PaddingValues(
+            top = 12.dp,
+            start = 12.dp,
+            end = 12.dp,
+            bottom = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding() + 12.dp
+        ),
         verticalArrangement = Arrangement.spacedBy(12.dp),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {

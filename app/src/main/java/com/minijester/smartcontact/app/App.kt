@@ -24,11 +24,7 @@ fun App() {
             ) {
                 ContactsScreenRoot(
                     onContactClick = { contact ->
-                        navController.currentBackStackEntry?.savedStateHandle?.set(
-                            "contact",
-                            contact
-                        )
-                        navController.navigate(Route.ContactDetail)
+                        navController.navigate(Route.ContactDetail(contactId = contact.id))
                     }
                 )
             }

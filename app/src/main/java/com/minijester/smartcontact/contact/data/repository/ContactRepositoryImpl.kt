@@ -52,4 +52,19 @@ class ContactRepositoryImpl @Inject constructor(
         withContext(Dispatchers.IO) {
             contactDao.updateFavoriteContactStatus(contactId = contact.id, isFavorite = isFavorite)
         }
+
+    override suspend fun getContactDetail(contactId: String): Contact =
+        withContext(Dispatchers.IO) {
+            val contactEntity = contactDao.getContactDetail(contactId = contactId)
+            return@withContext Contact(
+                id = contactEntity.id,
+                name = contactEntity.displayName,
+                phoneNumber = cryptoManager.decrypt(
+                    contactEntity.encryptedPhone,
+                    contactEntity.initializeVector
+                ),
+                isFavorite = contactEntity.isFavorite,
+                photoUri = contactEntity.photoUri
+            )
+        }
 }
