@@ -50,7 +50,8 @@ fun ContactSearchBar(
             ),
             placeholder = {
                 Text(
-                    text = stringResource(R.string.search_hint)
+                    text = stringResource(R.string.search_hint),
+                    style = MaterialTheme.typography.bodySmall,
                 )
             },
             leadingIcon = {

@@ -131,7 +131,8 @@ fun ContactsScreen(
                         Text(
                             text = stringResource(R.string.contacts_titles),
                             modifier = Modifier
-                                .padding(vertical = 16.dp)
+                                .padding(vertical = 16.dp),
+                            style = MaterialTheme.typography.titleLarge,
                         )
                     }
                     Tab(
@@ -145,7 +146,8 @@ fun ContactsScreen(
                         Text(
                             text = stringResource(R.string.favorites_titles),
                             modifier = Modifier
-                                .padding(vertical = 16.dp)
+                                .padding(vertical = 16.dp),
+                            style = MaterialTheme.typography.titleLarge,
                         )
                     }
                 }

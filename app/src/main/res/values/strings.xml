@@ -8,4 +8,6 @@
     <string name="no_contacts">Oops, there aren\'t any contact.</string>
     <string name="no_favorite_contacts">No favorite contact yet.</string>
     <string name="button_dial">Dial %1$s</string>
+    <string name="permission_rational_title">We need contact access to display your address book.</string>
+    <string name="permission_grant_button">Grant Permission</string>
 </resources>
