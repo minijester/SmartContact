@@ -64,10 +64,6 @@ fun ContactsScreen(
     val contactsListState = rememberLazyListState()
     val favoriteContactsListState = rememberLazyListState()
 
-    LaunchedEffect(state.contacts) {
-        contactsListState.animateScrollToItem(0)
-    }
-
     LaunchedEffect(state.selectedTabIndex) {
         pagerState.animateScrollToPage(state.selectedTabIndex)
     }
